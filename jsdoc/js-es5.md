@@ -4,9 +4,9 @@ This documentation abstracts the preferred coding style for any front-end
 (client-side), implementation. The dos and don'ts that are listed here are
 should be compatible with IE8+, (TODO list Safari's, Chrome's & Firefox's versions).
 
-# Language Rules & Syntax preferences
+## Language Rules & Syntax preferences
 
-## var
+### var
 
 **Always**!
 
@@ -33,7 +33,7 @@ var foo2 = 'bar2';
 
 So always declare `var` it doesn't hurt
 
-### Spacing
+#### Spacing
 
 Try to keep things aligned, on client side a uglifier will be applied either way
 
@@ -44,7 +44,7 @@ var foo0123   = 'bar2';
 ```
 So always declare `var` it doesn't hurt
 
-### Ordering
+#### Ordering
 
 Try to Sort your resources alphabetically
 
@@ -54,7 +54,7 @@ var isUnicornAlive      = true;
 var santaIsReal         = true;
 ```
 
-## Constants
+### Constants
 
 Constants even though they should be avoided and live inside a config file,
 sometimes we can't do without them. So regarding naming one, please use upper
@@ -76,7 +76,7 @@ var GOTHAM_SUPER_HERO = 'Batman';
 
 The `@static` and `@final` annotations are optional
 
-## Primitives
+### Primitives
 
 JavaScript has 6 primitive types;
 
@@ -99,7 +99,7 @@ does, translate the value into a primitive again.
 
 Also, **NEVER** override Primitive wrapper's prototype methods!
 
-## Arrays
+### Arrays
 
 Never use an array as a key-value store. Arrays' index should always be numeric
 incremental. Arrays are the equivalent List.
@@ -123,7 +123,7 @@ On any other case try to avoid calling `Array()` initiate as
 var arr = [];
 ```
 
-## Objects
+### Objects
 
 Simple I guess, try avoiding using `Object()` or `Object.create()` for any
 initiation
@@ -136,12 +136,24 @@ var obj2 = {
 };
 ```
 
-## Strings
+Try to avoid accessing properties like that
+
+```JavaScript
+obj['prop'];
+```
+
+Instead
+
+```JavaScript
+obj.prop;
+```
+
+### Strings
 
 Nothing spetial about them, as a pure preference and asthetic, try to double
 quote ("") strings on the front-end and single quote string on the back-end.
 
-### Concatenations;
+#### Concatenations;
 
 Please avoid
 
@@ -173,7 +185,7 @@ var str = [
 ].join(" ");
 ```
 
-## eval()
+### eval()
 
 **NO!** Is there any other way? Are you sure? Have you double check? Have you
 been advised by the elders of the internet?
@@ -181,11 +193,11 @@ been advised by the elders of the internet?
 If you are willing to tribute your soul and use eval(), at least make sure that
 the input that you are trying to execute has been checked.
 
-## with() {}
+### with() {}
 
 **NO!** What's wrong with you?
 
-## if-else
+### if-else
 
 Example
 
@@ -210,7 +222,7 @@ if (loooongFoo() ||
 }
 ```
 
-## for-loop
+### for-loop
 
 Fastest way to iterate over an Array
 
@@ -238,16 +250,16 @@ for (i = len; i--;) { // mind the orrientation of i--; and not --i;
 }
 ```
 
-## for-in-loop
+### for-in-loop
 
 Only for objects with key-value structure.
 
-## Functions
+### Functions
 
 Function is a great chapter in JavaScript. Using them properly it will be your
 best mate, underestimate them and you will be keep shooting your foot.
 
-### Naming
+#### Functions:: Naming
 
 As usual the style is a camelCase with the first letter always lower case.
 
@@ -284,12 +296,12 @@ function foo () {
 }
 ```
 
-### Comments
+#### Functions:: Comments
 
 **NEVER, NEVER** create a function with not a single description (closures are
 an exception)
 
-As a rule we should be following the (YUIDoc)[http://yui.github.io/yuidoc/syntax/index.html]
+As a rule we should be following the [YUIDoc](http://yui.github.io/yuidoc/syntax/index.html)
 
 ```JavaScript
 /**
@@ -301,7 +313,7 @@ As a rule we should be following the (YUIDoc)[http://yui.github.io/yuidoc/syntax
  toJSON: function toJSON () {
 ```
 
-### Spacing
+#### Functions:: Spacing
 
 For redability a space after the function name, and the last parenthesis should
 be used.
@@ -321,7 +333,7 @@ function foo (arg) {
 Also mind the first bracket should be in the same line as the function name,
 same applies to closures as well.
 
-### Nested Functions
+#### Functions:: Nested Functions
 
 Sure! but comes with a cost, never create a function within a block that doesn't
 own a scope.
@@ -352,7 +364,7 @@ function foo () { // foo has a scope that wraps bar()
 }
 ```
 
-### var inside functions
+#### Functions:: var inside functions
 
 **Always** declare your resources at the top, even if you have to define them \
 as `undefined`
@@ -392,7 +404,7 @@ that doesn't owns a scope, the the variable is accessible (but with an undefined
 value) in the whole scope. As a result in edge cases memory leaks and value
 leaks occur.
 
-### `this` keyword
+#### Functions:: `this` keyword
 
 Prefer `this` in functions that you know they belong as methods to a class, try
 to avoid it's use in any other case.
@@ -474,7 +486,7 @@ MyAwesomeClass.prototype.foo = function foo () {
 };
 ```
 
-### Closures
+#### Functions:: Closures
 
 Sure! But as abstracted above, when a function is created a pointer to its
 parent scope is created, among with a pointer to any resource that is used
@@ -495,10 +507,21 @@ function eatBehavior (a, b) {
 }
 ```
 
-## Scope
+#### Functions:: Callbacks
+
+Always follow the rule `callback(err, result)`
+
+### Scope
 
 The hell and heaven of JavaScript. Never rely on a global scope, always
 explicitly define global variables, eg window, $, jQuery, etc
+
+#### Scope:: global
+
+Avoid defining anything in the global scope. Any resource should be injected
+and being able to configure on demand.
+
+#### Scope:: Fear of the leak
 
 Example of memory leak
 
@@ -513,7 +536,25 @@ function loopOver (inStream, callback) {
 }
 ```
 
-## Object Oriented
+In the example above `loopOver()` keeps a reference to the created buffer. To
+resolve that, try to force loopOver to be executed in the next tick and wrap its
+scope.
+
+```JavaScript
+function loopOver (inStream, callback) {
+    var buffer = inStream.pop();
+    // do something with buffer
+    if (the('sky').is('blue')) {
+        async(function (inStream, callback) {
+            loopOver(inStream, callback);
+        }, inStream, callback);
+        return;
+    }
+    async(callback, null, buffer);
+}
+```
+
+### Object Oriented
 
 OOP in JavaScript is a paradigm that most cases is not the best or the only
 approach to take. Where it shines the most is when you need to provide scoped
@@ -521,7 +562,7 @@ helpers, and domain specific methods. Where it should be avoided is in cases of
 fast data manipulation, IO flows or anywhere where a module seems an easier
 approach than a class.
 
-### Hierarchy
+#### Object Oriented:: Hierarchy
 
 Should be avoided! In JavaScript when a class needs to inherit a functionality
 most often a composition is much preferred.
@@ -543,17 +584,48 @@ function Foo (bar) {
     this.bar = bar;
 }
 
-Foo.prototype.barFn = function barFn() {
+Foo.prototype.barFn = function barFn () {
     this.bar.barFn();
 };
 ```
 
+### Modules
+
+Modules as a first glance, to a non experienced JavaScript dev, seems very
+similar to the prototype approach (OOP). Their main difference is Modules should
+refer to the prototype of their constructor, or they may not have a constructor
+at all.
+
+The best scenario when to use this approach instead of OOP, is when you have
+packed a feature, and you wish to export it as a library module.
+
+Example
+
+```JavaScript
+// yuuidoc here
+function MyModuleLib (args) {
+    var config = args.config;
+
+    // yuuidoc here
+    var foo = function foo () {
+        return config.bar + 123;
+    };
+    // either
+    function foo () {
+        return config.bar + 123;
+    }
+
+    return {
+        foo: foo
+    };
+}
+```
+
 ### Comments
 
-Basically try to keep up with (YUIDoc)[http://yui.github.io/yuidoc/syntax/index.html#class]
+Basically try to keep up with [YUIDoc](http://yui.github.io/yuidoc/syntax/index.html#class)
 
-
-## Deleting
+### Deleting
 
 Well, acceptable but not preferred. Deleting a resource doesn't deallocate the
 pointer and the value from the memory. The JS engine marks the resource as
@@ -566,3 +638,84 @@ Alternatives and acceptable ways are to mark resources as `undefined` or `null`
 In case of deleting a property in order to hide it from a stringify method,
 marking it as `undefined` should have the same result. Otherwise implement a
 Translator helper, performance wise `delete` is slow either way.
+
+### Tips
+
+### Tips:: Comparison
+
+Always use `===` to verify, unless you know what you are doing
+
+#### Tips:: if (any)
+
+Prefer `if (any)` statement to check if `any` has any profitable value.
+`if (any)` checks against
+
+- null
+- undefined
+- ''
+- 0
+- false
+
+But it doesn't succeed against
+
+- '0'
+- []
+- {}
+
+#### Tips:: (:?)
+
+Prefer this statement on trivial conditions
+
+Example
+
+```JavaScript
+if (val) {
+  return foo();
+} else {
+  return bar();
+}
+```
+
+Preference
+
+```JavaScript
+return val ? foo() : bar();
+```
+
+#### Tips:: && and ||
+
+Prefer value checking as the following example
+
+```JavaScript
+var obj = val1 || val2;
+var str = person && person.name || '';
+```
+
+Prefer deep property checking, before value checking
+
+Example
+
+```JavaScript
+if (person.addr[i].name) {
+```
+
+Preference
+
+```JavaScript
+if (person && person.addr && person.addr[i] && person.addr[i].name) {
+```
+
+#### Tips:: ;(function () { ... });
+
+On front-end always start your modules with a semicolon and the scope function
+wrapped in parenthesis. This should guard you against function becoming an
+argument when two files with immediate function calls  are concatenated
+
+### Whitespace
+
+- 4 space tab
+- Never use (\t) tabs
+- always use Unix line endings (\n) instead of \r\n
+- space before parenthesis, except on function calls (`foo(args);`)
+- space before brackets
+- space after for, while, if, switch statements
