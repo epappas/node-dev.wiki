@@ -2,18 +2,69 @@
 
 This documentation abstracts the preferred coding style for any front-end
 (client-side), implementation. The dos and don'ts that are listed here are
-should be compatible with IE8+, (TODO list Safari's, Chrome's & Firefox's versions).
+should be compatible with IE8+, (TODO list Safari's, Chrome's & Firefox's
+versions).
+
+## TL;DR;
+
+Download the following files and place them in your JS project
+
+- [.jscsrc](https://gist.githubusercontent.com/epappas/07b3c5f573de64995360/raw/44bd63c54e643730ecd09292bfa1077083a80ba5/.jshintrc)
+- [.jshintrc](https://gist.githubusercontent.com/epappas/07b3c5f573de64995360/raw/93b0af72371ed565a1a5f8db235a1f0b3a84c477/.jscsrc)
 
 ## Language Rules & Syntax preferences
+
+- var
+    - var:: Spacing
+    - var:: Ordering
+- Constants
+- Primitives
+- Arrays
+- Objects
+- Strings
+    - Strings:: Concatenations;
+- eval()
+- with() {}
+- if-else
+- for-loop
+- for-in-loop
+- try-catch
+- Functions
+    - Functions:: Naming
+    - Functions:: Comments
+    - Functions:: Spacing
+    - Functions:: Nested Functions
+    - Functions:: var inside functions
+    - Functions:: `this` keyword
+    - Functions:: Closures
+    - Functions:: Callbacks
+- Scope
+    - Scope:: global
+    - Scope:: Fear of the leak
+- Object Oriented
+    - Object Oriented:: Hierarchy
+- Modules
+    - Modules:: Naming
+- Comments
+- Deleting
+- Tips
+- Tips:: Comparison
+    - Tips:: if (any)
+    - Tips:: (:?)
+    - Tips:: && and ||
+    - Tips:: ;(function () { ... });
+    - Tips:: + + vs ++, and NaN
+- Whitespace
 
 ### var
 
 **Always**!
 
-When failing to declare var, the scope of the resource sets to global. So it's hard
-to reason about the resource's origin and raises security issues.
+When failing to declare var, the scope of the resource sets to global. So it's
+hard to reason about the resource's origin and raises security issues.
 
-Multiple declaring `var` statements is much preferred rather than a comma collection.
+Multiple declaring `var` statements is much preferred rather than a comma
+collection.
 
 So instead of This
 
@@ -33,7 +84,7 @@ var foo2 = 'bar2';
 
 So always declare `var` it doesn't hurt
 
-#### Spacing
+#### var:: Spacing
 
 Try to keep things aligned, on client side a uglifier will be applied either way
 
@@ -44,7 +95,7 @@ var foo0123   = 'bar2';
 ```
 So always declare `var` it doesn't hurt
 
-#### Ordering
+#### var:: Ordering
 
 Try to Sort your resources alphabetically
 
@@ -156,7 +207,7 @@ The main reason behind is that in front-end development you are messing much
 with HTML where the strings there are much prefered quoted with doubles (""),
 so it should be easier to spot a front-end code, and transit between JS & HTML.
 
-#### Concatenations;
+#### Strings:: Concatenations;
 
 Please avoid
 
@@ -346,7 +397,8 @@ function foo () {
 **NEVER, NEVER** create a function with not a single description (closures are
 an exception)
 
-As a rule we should be following the [YUIDoc](http://yui.github.io/yuidoc/syntax/index.html)
+As a rule we should be following the
+[YUIDoc](http://yui.github.io/yuidoc/syntax/index.html)
 
 ```JavaScript
 /**
@@ -708,9 +760,14 @@ function MyModuleLib (args) {
 }
 ```
 
+#### Modules:: Naming
+
+Modules Names always start with capital and continue with camelCase
+
 ### Comments
 
-Basically try to keep up with [YUIDoc](http://yui.github.io/yuidoc/syntax/index.html#class)
+Basically try to keep up with
+[YUIDoc](http://yui.github.io/yuidoc/syntax/index.html#class)
 
 ### Deleting
 
