@@ -152,6 +152,9 @@ obj.prop;
 
 Nothing spetial about them, as a pure preference and asthetic, try to double
 quote ("") strings on the front-end and single quote string on the back-end.
+The main reason behind is that in front-end development you are messing much
+with HTML where the strings there are much prefered quoted with doubles (""),
+so it should be easier to spot a front-end code, and transit between JS & HTML.
 
 #### Concatenations;
 
@@ -253,6 +256,48 @@ for (i = len; i--;) { // mind the orrientation of i--; and not --i;
 ### for-in-loop
 
 Only for objects with key-value structure.
+
+### try-catch
+
+Well, don't rely upon try-catch. JavaScript is not java or C++, so when an
+exception might happen, you can't be certain that the flow will be still in the
+call stack that you assume it might be.
+
+Example where try-catch will succeed
+
+```JavaScript
+var foo = {};
+
+try {
+    console.log(foo.bar.foo);
+} catch (e) {
+    console.log(e)
+}
+```
+
+Example where try-catch will fail
+
+```JavaScript
+var foo = {};
+
+function doSomethingAwesome (foo) {
+    // Set timeout will cause our callback to be executed in the next tick
+    // where for each loop tick of JS engine a new call-stack is generated
+    // so our try-catch will never catch this exception
+    setTimeout(function (foo) {
+        console.log(foo.bar.foo);
+    }, 1, foo);
+}
+
+try {
+    doSomethingAwesome(foo);
+} catch (e) {
+    console.log(e)
+}
+```
+
+Where it shines, only when you know that your call is synchronous. Best example
+is `JSON.parse()`
 
 ### Functions
 
@@ -427,7 +472,7 @@ MyAwesomeClass.prototype.foo = function foo () {
 };
 ```
 
-Common case A:
+Common case A: Cleaner
 
 ```JavaScript
 MyAwesomeClass.prototype.foo = function foo () {
@@ -443,7 +488,7 @@ MyAwesomeClass.prototype.foo = function foo () {
     });
 };
 ```
-Common case B:
+Common case B: Solid scope between two functions
 
 ```JavaScript
 MyAwesomeClass.prototype.foo = function foo () {
@@ -459,7 +504,7 @@ MyAwesomeClass.prototype.foo = function foo () {
 };
 ```
 
-Edge case C:
+Edge case C: Scope wrapping and naming
 
 ```JavaScript
 MyAwesomeClass.prototype.foo = function foo () {
@@ -473,7 +518,7 @@ MyAwesomeClass.prototype.foo = function foo () {
 };
 ```
 
-Edge case D:
+Edge case D: Providing scope as argument, prefer this when possible
 
 ```JavaScript
 MyAwesomeClass.prototype.foo = function foo () {
@@ -510,6 +555,48 @@ function eatBehavior (a, b) {
 #### Functions:: Callbacks
 
 Always follow the rule `callback(err, result)`
+
+Always check if user has provide you with a callback function
+
+you may do that with multiple ways
+
+Have a check before each call
+
+```JavaScript
+function foo (args, callback) {
+    // magic here
+    if (callback) { // to be 100% certain do typeof callback === 'function'
+        callback(err, result);
+    }
+}
+```
+Pre-validate callbacks value
+
+```JavaScript
+function foo (args, callback) {
+    callback = callback || voidFn;
+    // magic here
+    callback(err, result);
+}
+
+function voidFn () {
+    // Silence is endless here
+}
+```
+
+Both styles are ok
+
+There is also
+
+```JavaScript
+function foo (args, callback) {
+    // magic here
+    callback && callback(err, result);
+}
+```
+
+But such style doesn't promote any readability, and will be hard to be adopted
+by any newcomer
 
 ### Scope
 
@@ -710,6 +797,13 @@ if (person && person.addr && person.addr[i] && person.addr[i].name) {
 On front-end always start your modules with a semicolon and the scope function
 wrapped in parenthesis. This should guard you against function becoming an
 argument when two files with immediate function calls  are concatenated
+
+#### Tips:: + + vs ++, and NaN
+
+A `+obj.value` will cast `obj.value` to be numeric, so `2 + +obj.value` will
+make a simple addition. Carefull if `+obj.value` can't be cast into a numeric
+type, then `NaN` will be returned. Exceptions will not be thrown. And `NaN` is
+a `number` type, so any calculation with `NaN` will result `NaN`
 
 ### Whitespace
 
