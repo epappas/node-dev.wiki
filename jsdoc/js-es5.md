@@ -2,8 +2,7 @@
 
 This documentation abstracts the preferred coding style for any front-end
 (client-side), implementation. The dos and don'ts that are listed here are
-should be compatible with IE8+, (TODO list Safari's, Chrome's & Firefox's
-versions).
+should be compatible with IE8+, FF 35+, Chrome 40+, Safari 6.1+.
 
 ## TL;DR;
 
