@@ -13,47 +13,47 @@ Download the following files and place them in your JS project
 
 ## Language Rules & Syntax preferences
 
-- (var)[https://github.com/epappas/node-dev/wiki/js-es5#var]
-    - (var:: Spacing)[https://github.com/epappas/node-dev/wiki/js-es5#var-spacing]
-    - (var:: Ordering)[https://github.com/epappas/node-dev/wiki/js-es5#var-ordering]
-- (Constants)[https://github.com/epappas/node-dev/wiki/js-es5#constants]
-- (Primitives)[https://github.com/epappas/node-dev/wiki/js-es5#primitives]
-- (Arrays)[https://github.com/epappas/node-dev/wiki/js-es5#arrays]
-- (Objects)[https://github.com/epappas/node-dev/wiki/js-es5#objects]
-- (Strings)[https://github.com/epappas/node-dev/wiki/js-es5#strings]
-    - (Strings:: Concatenations;)[https://github.com/epappas/node-dev/wiki/js-es5#strings-concatenations;]
-- (eval())[https://github.com/epappas/node-dev/wiki/js-es5#eval]
-- (with() {})[https://github.com/epappas/node-dev/wiki/js-es5#with-]
-- (if-else)[https://github.com/epappas/node-dev/wiki/js-es5#if-else]
-- (for-loop)[https://github.com/epappas/node-dev/wiki/js-es5#for-loop]
-- (for-in-loop)[https://github.com/epappas/node-dev/wiki/js-es5#for-in-loop]
-- (try-catch)[https://github.com/epappas/node-dev/wiki/js-es5#try-catch]
-- (Functions)[https://github.com/epappas/node-dev/wiki/js-es5#functions]
-    - (Functions:: Naming)[https://github.com/epappas/node-dev/wiki/js-es5#functions-Naming]
-    - (Functions:: Comments)[https://github.com/epappas/node-dev/wiki/js-es5#functions-Comments]
-    - (Functions:: Spacing)[https://github.com/epappas/node-dev/wiki/js-es5#functions-Spacing]
-    - (Functions:: Nested Functions)[https://github.com/epappas/node-dev/wiki/js-es5#functions-Nested-Functions]
-    - (Functions:: var inside functions)[https://github.com/epappas/node-dev/wiki/js-es5#functions-var-inside-functions]
-    - (Functions:: `this` keyword)[https://github.com/epappas/node-dev/wiki/js-es5#functions-this-keyword]
-    - (Functions:: Closures)[https://github.com/epappas/node-dev/wiki/js-es5#functions-Closures]
-    - (Functions:: Callbacks)[https://github.com/epappas/node-dev/wiki/js-es5#functions-Callbacks]
-- (Scope)[https://github.com/epappas/node-dev/wiki/js-es5#Scope]
-    - (Scope:: global)[https://github.com/epappas/node-dev/wiki/js-es5#Scope-global]
-    - (Scope:: Fear of the leak)[https://github.com/epappas/node-dev/wiki/js-es5#Scope-Fear-of-the-leak]
-- (Object Oriented)[https://github.com/epappas/node-dev/wiki/js-es5#Object-Oriented]
-    - (Object Oriented:: Hierarchy)[https://github.com/epappas/node-dev/wiki/js-es5#Object-Oriented-Hierarchy]
-- (Modules)[https://github.com/epappas/node-dev/wiki/js-es5#Modules]
-    - (Modules:: Naming)[https://github.com/epappas/node-dev/wiki/js-es5#Modules-Naming]
-- (Comments)[https://github.com/epappas/node-dev/wiki/js-es5#Comments]
-- (Deleting)[https://github.com/epappas/node-dev/wiki/js-es5#Deleting]
-- (Tips)[https://github.com/epappas/node-dev/wiki/js-es5#Tips]
-- (Tips:: Comparison)[https://github.com/epappas/node-dev/wiki/js-es5#Tips-Comparison]
-    - (Tips:: if (any))[https://github.com/epappas/node-dev/wiki/js-es5#Tips-if-any]
-    - (Tips:: (:?))[https://github.com/epappas/node-dev/wiki/js-es5#Tips-]
-    - (Tips:: && and ||)[https://github.com/epappas/node-dev/wiki/js-es5#Tips--and-]
-    - (Tips:: ;(function () { ... });)[https://github.com/epappas/node-dev/wiki/js-es5#Tips-function----]
-    - (Tips:: + + vs ++, and NaN)[https://github.com/epappas/node-dev/wiki/js-es5#Tips---vs--and-NaN]
-- (Whitespace)[https://github.com/epappas/node-dev/wiki/js-es5#Whitespace]
+- [var](https://github.com/epappas/node-dev/wiki/js-es5#var)
+    - [var:: Spacing](https://github.com/epappas/node-dev/wiki/js-es5#var-spacing)
+    - [var:: Ordering](https://github.com/epappas/node-dev/wiki/js-es5#var-ordering)
+- [Constants](https://github.com/epappas/node-dev/wiki/js-es5#constants)
+- [Primitives](https://github.com/epappas/node-dev/wiki/js-es5#primitives)
+- [Arrays](https://github.com/epappas/node-dev/wiki/js-es5#arrays)
+- [Objects](https://github.com/epappas/node-dev/wiki/js-es5#objects)
+- [Strings](https://github.com/epappas/node-dev/wiki/js-es5#strings)
+    - [Strings:: Concatenations;](https://github.com/epappas/node-dev/wiki/js-es5#strings-concatenations;)
+- [eval()](https://github.com/epappas/node-dev/wiki/js-es5#eval)
+- [with() {}](https://github.com/epappas/node-dev/wiki/js-es5#with-)
+- [if-else](https://github.com/epappas/node-dev/wiki/js-es5#if-else)
+- [for-loop](https://github.com/epappas/node-dev/wiki/js-es5#for-loop)
+- [for-in-loop](https://github.com/epappas/node-dev/wiki/js-es5#for-in-loop)
+- [try-catch](https://github.com/epappas/node-dev/wiki/js-es5#try-catch)
+- [Functions](https://github.com/epappas/node-dev/wiki/js-es5#functions)
+    - [Functions:: Naming](https://github.com/epappas/node-dev/wiki/js-es5#functions-Naming)
+    - [Functions:: Comments](https://github.com/epappas/node-dev/wiki/js-es5#functions-Comments)
+    - [Functions:: Spacing](https://github.com/epappas/node-dev/wiki/js-es5#functions-Spacing)
+    - [Functions:: Nested Functions](https://github.com/epappas/node-dev/wiki/js-es5#functions-Nested-Functions)
+    - [Functions:: var inside functions](https://github.com/epappas/node-dev/wiki/js-es5#functions-var-inside-functions)
+    - [Functions:: `this` keyword](https://github.com/epappas/node-dev/wiki/js-es5#functions-this-keyword)
+    - [Functions:: Closures](https://github.com/epappas/node-dev/wiki/js-es5#functions-Closures)
+    - [Functions:: Callbacks](https://github.com/epappas/node-dev/wiki/js-es5#functions-Callbacks)
+- [Scope](https://github.com/epappas/node-dev/wiki/js-es5#Scope)
+    - [Scope:: global](https://github.com/epappas/node-dev/wiki/js-es5#Scope-global)
+    - [Scope:: Fear of the leak](https://github.com/epappas/node-dev/wiki/js-es5#Scope-Fear-of-the-leak)
+- [Object Oriented](https://github.com/epappas/node-dev/wiki/js-es5#Object-Oriented)
+    - [Object Oriented:: Hierarchy](https://github.com/epappas/node-dev/wiki/js-es5#Object-Oriented-Hierarchy)
+- [Modules](https://github.com/epappas/node-dev/wiki/js-es5#Modules)
+    - [Modules:: Naming](https://github.com/epappas/node-dev/wiki/js-es5#Modules-Naming)
+- [Comments](https://github.com/epappas/node-dev/wiki/js-es5#Comments)
+- [Deleting](https://github.com/epappas/node-dev/wiki/js-es5#Deleting)
+- [Tips](https://github.com/epappas/node-dev/wiki/js-es5#Tips)
+- [Tips:: Comparison](https://github.com/epappas/node-dev/wiki/js-es5#Tips-Comparison)
+    - [Tips:: if (any)](https://github.com/epappas/node-dev/wiki/js-es5#Tips-if-any)
+    - [Tips:: (:?)](https://github.com/epappas/node-dev/wiki/js-es5#Tips-)
+    - [Tips:: && and ||](https://github.com/epappas/node-dev/wiki/js-es5#Tips--and-)
+    - [Tips:: ;(function () { ... });](https://github.com/epappas/node-dev/wiki/js-es5#Tips-function----)
+    - [Tips:: + + vs ++, and NaN](https://github.com/epappas/node-dev/wiki/js-es5#Tips---vs--and-NaN)
+- [Whitespace](https://github.com/epappas/node-dev/wiki/js-es5#Whitespace)
 
 ### var
 
