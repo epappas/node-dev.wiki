@@ -13,47 +13,47 @@ Download the following files and place them in your JS project
 
 ## Language Rules & Syntax preferences
 
-- var
-    - var:: Spacing
-    - var:: Ordering
-- Constants
-- Primitives
-- Arrays
-- Objects
-- Strings
-    - Strings:: Concatenations;
-- eval()
-- with() {}
-- if-else
-- for-loop
-- for-in-loop
-- try-catch
-- Functions
-    - Functions:: Naming
-    - Functions:: Comments
-    - Functions:: Spacing
-    - Functions:: Nested Functions
-    - Functions:: var inside functions
-    - Functions:: `this` keyword
-    - Functions:: Closures
-    - Functions:: Callbacks
-- Scope
-    - Scope:: global
-    - Scope:: Fear of the leak
-- Object Oriented
-    - Object Oriented:: Hierarchy
-- Modules
-    - Modules:: Naming
-- Comments
-- Deleting
-- Tips
-- Tips:: Comparison
-    - Tips:: if (any)
-    - Tips:: (:?)
-    - Tips:: && and ||
-    - Tips:: ;(function () { ... });
-    - Tips:: + + vs ++, and NaN
-- Whitespace
+- (var)[#var]
+    - (var:: Spacing)[#var-spacing]
+    - (var:: Ordering)[#var-ordering]
+- (Constants)[#constants]
+- (Primitives)[#primitives]
+- (Arrays)[#arrays]
+- (Objects)[#objects]
+- (Strings)[#strings]
+    - (Strings:: Concatenations;)[#strings-concatenations;]
+- (eval())[#eval]
+- (with() {})[#with-]
+- (if-else)[#if-else]
+- (for-loop)[#for-loop]
+- (for-in-loop)[#for-in-loop]
+- (try-catch)[#try-catch]
+- (Functions)[#functions]
+    - (Functions:: Naming)[#functions-Naming]
+    - (Functions:: Comments)[#functions-Comments]
+    - (Functions:: Spacing)[#functions-Spacing]
+    - (Functions:: Nested Functions)[#functions-Nested-Functions]
+    - (Functions:: var inside functions)[#functions-var-inside-functions]
+    - (Functions:: `this` keyword)[#functions-this-keyword]
+    - (Functions:: Closures)[#functions-Closures]
+    - (Functions:: Callbacks)[#functions-Callbacks]
+- (Scope)[#Scope]
+    - (Scope:: global)[#Scope-global]
+    - (Scope:: Fear of the leak)[#Scope-Fear-of-the-leak]
+- (Object Oriented)[#Object-Oriented]
+    - (Object Oriented:: Hierarchy)[#Object-Oriented-Hierarchy]
+- (Modules)[#Modules]
+    - (Modules:: Naming)[#Modules-Naming]
+- (Comments)[#Comments]
+- (Deleting)[#Deleting]
+- (Tips)[#Tips]
+- (Tips:: Comparison)[#Tips-Comparison]
+    - (Tips:: if (any))[#Tips-if-any]
+    - (Tips:: (:?))[#Tips-]
+    - (Tips:: && and ||)[#Tips--and-]
+    - (Tips:: ;(function () { ... });)[#Tips-function----]
+    - (Tips:: + + vs ++, and NaN)[#Tips---vs--and-NaN]
+- (Whitespace)[#Whitespace]
 
 ### var
 
